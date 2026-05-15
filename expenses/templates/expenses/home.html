@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru"
+<head>
+    <meta charset="UTF-8">
+    <title>Expense Tracker</title>
+</head>
+<body>
+
+    <h1>Expense Tracker</h1>
+    это приложение позволяет отслеживать траты на всевозможные покупки
+    <h2>Годы</h2>
+
+    <ul>
+        {% for year in years %}
+            <li>
+                <a href="{% url 'year_detail' year.year %}">
+                    {{year.year}}
+                </a>
+
+                -{{ year.total }} руб
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

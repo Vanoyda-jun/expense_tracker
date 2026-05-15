@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ year }}</title>
+</head>
+<body>
+    <a href="{% url 'home' %}">
+        На главную
+    </a>
+
+    <h1>{{ year }}</h1>
+
+    <h2>
+        Общая сумма: {{ total_year}} руб
+    </h2>
+
+    <h3>Месяцы</h3>
+
+    <ul>
+        {% for month in months %}
+            <li>
+                {{ month.name }}
+                - {{ month.total }} руб
+            </li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>
